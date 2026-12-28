@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほどける靴</title>
+<meta name="description" content="スクロールすると、靴がほどける。定番の動きを4つ入れて、「動きなし」とも見くらべられる練習ページです。">
+<meta property="og:title" content="ほどける靴｜となり実験室">
+<meta property="og:description" content="スクロールすると、靴がほどける。定番の動きを4つ入れて、「動きなし」とも見くらべられる練習ページです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://commons-tools.github.io/tonari-lab/shoe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://commons-tools.github.io/tonari-lab/shoe/ogp.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14213d;--yel:#ffc928;--red:#f0452b;--sky:#cfe6f5;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h2{font-size:clamp(30px,6vw,52px);line-height:1.25;font-weight:900}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:14px;line-height:1.5;padding:4px 12px;border-radius:4px}
+.still .stage{position:relative;height:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#e98a5b;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .in{position:absolute;inset:auto 0 0;padding:90px 24px 44px;background:linear-gradient(transparent,#0b1530cc)}
+.hero h1{font-size:clamp(50px,13vw,132px);line-height:1.1;font-weight:900;margin:10px 0 8px}
+.hero .tag{background:#fff;color:var(--ink)}
+#sw{position:fixed;z-index:9;top:14px;right:14px;min-height:44px;padding:4px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:15px}
+</style>
+<button id="sw" aria-pressed="true">動き：あり</button>
+<section class="hero">
+<video id="vid" muted loop playsinline preload="auto" poster="road.jpg" src="road.mp4" aria-hidden="true"></video>
+<div class="in"><span class="tag">ヒーロー動画</span><h1>ほどける靴</h1><p>朝の道を、軽くする一足。　※練習用の架空の商品です</p></div>
+</section>
+
+<style>
+.para{position:relative;height:130vh;overflow:hidden;background:#f9c9a0}
+.para svg{position:absolute;left:50%;bottom:-2px;width:max(100%,1100px);transform:translateX(-50%);height:auto;display:block}
+.para svg g{will-change:transform}
+.para .in{position:absolute;top:13%;left:0;right:0;padding:0 24px;text-align:center}
+.para h2{margin:14px 0 10px;word-break:keep-all}
+.still .para{height:92vh}
+</style>
+<section class="para" id="para">
+<div class="in"><span class="tag">パララックス</span><h2>遠くの山は、<wbr>ゆっくり動く。</h2><p>手前は速く、奥はおそく。それだけで、奥行きが生まれます。</p></div>
+<svg viewBox="0 0 1100 760" aria-hidden="true">
+<g data-s=".42"><circle cx="760" cy="250" r="84" fill="#fff1d6"/></g>
+<g data-s=".32"><path fill="#eda98a" d="M0 430 150 330 270 400 430 270 590 400 720 320 880 420 1000 350 1100 410V1100H0Z"/></g>
+<g data-s=".22"><path fill="#cf7f78" d="M0 520 130 440 300 520 470 410 640 520 800 440 960 530 1100 460V1100H0Z"/></g>
+<g data-s=".11"><path fill="#7d587a" d="M0 610C140 540 260 560 400 600S700 640 840 580 1020 560 1100 590V1100H0Z"/></g>
+<g data-s="0"><path fill="#14213d" d="M0 700C200 650 380 690 560 690S900 640 1100 690V1100H0Z"/><g fill="#14213d" id="trees"></g></g>
+</svg>
+</section>
+
+<style>
+.boom{height:560vh;background:var(--yel)}
+.boom .stage{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:70px 24px 28px;max-width:1240px;margin:auto}
+.boom h2{margin-top:10px}
+#shoe{width:100%;height:100%;overflow:visible}
+#shoe .part{will-change:transform;transition:opacity .35s}
+.parts{list-style:none;position:relative;height:132px}
+.parts li{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.parts li.on{opacity:1}
+.parts h3{font-size:26px;line-height:1.4;font-weight:900}
+.still .boom,.still .story{height:auto}
+.still .boom .stage{padding-block:80px;overflow:visible}
+.still #shoe{height:auto;max-height:80vh}
+.still .parts{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.still .parts li{position:static;opacity:1}
+.still .parts li:first-child{display:none}
+@media(min-width:900px){.boom .stage{grid-template:auto minmax(0,1fr)/minmax(0,1.7fr) minmax(0,1fr);column-gap:40px}.boom header{grid-column:1/3}.parts{align-self:center;height:190px}.parts h3{font-size:36px}.still .parts{grid-template-columns:1fr}}
+</style>
+<section class="boom" id="boom">
+<div class="stage">
+<header><span class="tag">スクロール連動アニメーション</span><h2>ほどくと、わかる。</h2></header>
+<svg id="shoe" viewBox="60 -130 710 760" role="img" aria-label="ひも、甲、中敷き、中底、外底に分かれるスニーカーの絵">
+<g class="part" data-y="205"><path fill="#14213d" d="M92 350H690C722 350 736 340 742 330V352C742 374 722 386 690 386H134C106 386 92 374 92 350Z"/><path stroke="#ffc928" stroke-width="7" d="M150 388V376M200 388V376M250 388V376M300 388V376M350 388V376M400 388V376M450 388V376M500 388V376M550 388V376M600 388V376M650 388V376"/></g>
+<g class="part" data-y="110"><path fill="#fff" d="M86 312C84 298 96 295 112 299 240 318 380 322 520 318 620 314 700 310 738 318 752 324 748 346 730 352 712 358 690 358 660 358H130C100 358 88 340 86 312Z"/><path fill="none" stroke="#b9d3ea" stroke-width="6" stroke-linecap="round" d="M120 332C300 344 520 342 716 334"/></g>
+<g class="part" data-y="18"><path fill="#f0452b" d="M118 300C240 312 400 314 560 306 640 302 704 302 726 314 640 328 240 330 130 318 114 314 110 304 118 300Z"/></g>
+<g class="part" data-y="-95"><path fill="#2f6fde" d="M104 306C92 250 96 190 112 140 116 122 134 116 150 124 180 142 226 146 268 130 284 122 300 122 312 134 350 176 410 214 480 236 560 256 650 258 704 288 724 300 736 312 738 322 620 322 400 330 240 318 180 314 130 312 104 306Z"/><path fill="#1c4aa6" d="M104 306C94 256 94 220 101 182 146 190 178 222 192 315 150 313 125 310 104 306Z"/><path fill="#fff" d="M598 254C660 262 712 284 738 322 690 321 640 322 588 323 578 296 582 270 598 254Z"/><path fill="#1c4aa6" d="M300 126C350 176 410 214 480 236L466 264C390 240 322 198 276 146Z"/><g fill="#9cc0f7"><circle cx="300" cy="250" r="6"/><circle cx="328" cy="262" r="6"/><circle cx="356" cy="272" r="6"/><circle cx="312" cy="278" r="6"/><circle cx="340" cy="290" r="6"/><circle cx="368" cy="298" r="6"/></g></g>
+<g class="part" data-y="-205" fill="none" stroke="#f0452b" stroke-width="11" stroke-linecap="round"><path d="M290 166 326 142M320 192 356 166M354 215 388 189M392 236 422 209M432 252 458 226"/><path d="M308 146C270 92 228 104 240 132 250 154 292 154 308 146ZM308 146C330 86 382 86 380 116 378 142 334 152 308 146ZM308 146C300 176 276 190 258 194M308 146C330 160 338 178 336 196"/></g>
+</svg>
+<ol class="parts" id="parts">
+<li class="on"><h3>下へ進めてください</h3><p>一足が、5つの部品にほどけます。</p></li>
+<li><h3>ひも</h3><p>平たく編んで、ほどけにくく。結ぶ力は、これまでの半分です。</p></li>
+<li><h3>甲</h3><p>1枚の布で足を包みます。縫い目が当たりません。</p></li>
+<li><h3>中敷き</h3><p>外して洗えます。乾くまで、ひと晩。</p></li>
+<li><h3>中底</h3><p>かかとは厚く、つま先はうすく。自然に前へ出ます。</p></li>
+<li><h3>外底</h3><p>すり減ったら、ここだけ張りかえます。</p></li>
+</ol>
+</div>
+</section>
+
+<style>
+.story{position:relative;background:#a9d6f2}
+.story .stage{height:100vh;height:100svh}
+.story #scene{position:absolute;inset:0;width:100%;height:100%}
+.steps{position:relative;margin-top:-100vh;padding:0 24px;list-style:none}
+.steps li{min-height:100vh;display:flex;align-items:flex-start;padding-top:22vh}
+.steps div{background:#fff;padding:22px 26px 24px;border-radius:6px;max-width:400px}
+.steps h3{font-size:27px;line-height:1.4;font-weight:900;margin:8px 0 4px}
+.steps li:nth-child(even){justify-content:flex-end}
+.still .story .stage{height:56vh}
+.still .steps{margin:0;padding-block:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1240px;margin-inline:auto}
+.still .steps li{min-height:0;padding:0}
+</style>
+<section class="story" id="story">
+<div class="stage"><svg id="scene" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect id="skyr" width="1000" height="700" fill="#a9d6f2"/><circle id="sun" r="46" fill="#fff3c4"/>
+<g id="town" fill="#14213d" opacity=".28"></g><rect y="600" width="1000" height="100" fill="#14213d"/>
+<g id="walker"><g transform="translate(-105 -98) scale(.262)"><path fill="#fff" d="M86 312C84 298 96 295 112 299 380 322 700 306 738 318 752 324 748 386 690 386H134C106 386 88 350 86 312Z"/><path fill="#2f6fde" d="M104 306C92 250 96 190 112 140 116 122 134 116 150 124 180 142 226 146 268 130 284 122 300 122 312 134 350 176 410 214 480 236 560 256 650 258 704 288 724 300 736 312 738 322 400 330 180 314 104 306Z"/><path stroke="#f0452b" stroke-width="16" stroke-linecap="round" d="M290 166 326 142M320 192 356 166M354 215 388 189M392 236 422 209"/></g></g>
+</svg></div>
+<ol class="steps" id="steps">
+<li><div><span class="tag">スクロールテリング</span><h3>朝、駅まで。</h3><p>1,200歩。まだ、足が起きていない時間です。</p></div></li>
+<li><div><h3>昼、坂の上の店へ。</h3><p>4,800歩。かかとの厚みが、下り坂で効いてきます。</p></div></li>
+<li><div><h3>夕方、遠回り。</h3><p>8,300歩。空がきれいだったので、ひと駅歩きました。</p></div></li>
+<li><div><h3>夜、玄関で。</h3><p>10,000歩。ひもをほどいて、おつかれさま。</p></div></li>
+</ol>
+</section>
+
+<style>
+.end{background:var(--red);color:#fff;padding:90px 24px 110px}
+.end>div{max-width:760px;margin:auto}
+.end p{margin:16px 0 28px}
+.end button{min-height:52px;padding:6px 28px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:900}
+</style>
+<section class="end"><div><h2>動きは、要りましたか。</h2><p>同じ中身を、動かないページでも見られます。どちらが早く伝わったか、どちらを覚えているか、くらべてみてください。</p><button id="sw2">動かないほうで見る</button><p style="margin:44px 0 0;font-size:15px">練習のためにつくった、架空の靴です。<br><a href="../" style="color:#fff">となり実験室</a></p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)');
+const vid=$('vid'),parts=[...document.querySelectorAll('.part')],caps=[...$('parts').children],layers=[...document.querySelectorAll('[data-s]')];
+let move=!calm.matches,busy=false;
+$('trees').innerHTML=[60,110,175,330,372,640,700,905,960,1030].map((x,k)=>{const h=70+k*37%60;return`<path d="M${x} ${705-h}l${h*.27} ${h}h-${h*.54}z"/>`}).join('');
+$('town').innerHTML=Array.from({length:22},(_,k)=>{const h=70+k*53%150;return`<rect x="${k*48-10}" y="${600-h}" width="${34+k*17%16}" height="${h}"/>`}).join('');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t);
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const sky=[[255,205,160],[150,212,245],[250,150,95],[26,36,78]];
+function draw(){
+  busy=false;
+  const pr=$('para').getBoundingClientRect(),mid=pr.top+pr.height-innerHeight;
+  if(pr.top<innerHeight&&pr.bottom>0)layers.forEach(g=>g.style.transform=move?`translateY(${-mid*g.dataset.s*.75}px)`:'');
+  const p=move?prog($('boom')):1,open=ease(cl(p/.2))*(move?1-ease(cl((p-.93)/.07)):1);
+  const step=p<.17?0:Math.min(5,1+Math.floor((p-.17)/.152)),shut=move&&p>.965;
+  parts.forEach((g,k)=>{g.style.transform=`translateY(${g.dataset.y*open}px)`;g.style.opacity=!move||!step||shut||k===5-step?1:.28});
+  caps.forEach((c,k)=>c.classList.toggle('on',k===step));
+  const s=move?prog($('story')):.36,q=s*3,i=Math.min(2,Math.floor(q)),f=q-i;
+  $('skyr').setAttribute('fill',`rgb(${sky[i].map((v,k)=>Math.round(v+(sky[i+1][k]-v)*f))})`);
+  const sc=$('scene'),vw=Math.min(1000,700*sc.clientWidth/sc.clientHeight),go=Math.min(300,vw/2-95);
+  $('sun').setAttribute('cx',500+(s-.5)*Math.max(0,vw*.62-40));$('sun').setAttribute('cy',470-Math.sin(s*Math.PI)*330);
+  $('walker').setAttribute('transform',`translate(${500+(s-.5)*2*go} ${601-Math.abs(Math.sin(s*70))*(move?16:0)}) rotate(${move?Math.sin(s*70)*7:0})`);
+}
+const ask=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
+function set(v){
+  move=v;root.classList.toggle('still',!v);
+  $('sw').textContent=v?'動き：あり':'動き：なし';$('sw').setAttribute('aria-pressed',v);
+  $('sw2').textContent=v?'動かないほうで見る':'動くほうで見る';
+  if(v)vid.play().catch(()=>{});else vid.pause();
+  ask();
+}
+$('sw').addEventListener('click',()=>{
+  const all=[...document.querySelectorAll('section')],now=all.find(e=>e.getBoundingClientRect().bottom>innerHeight*.4);
+  set(!move);now?.scrollIntoView();
+});
+$('sw2').addEventListener('click',()=>{set(!move);scrollTo(0,0)});
+calm.addEventListener('change',()=>set(!calm.matches));
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+const vo=new IntersectionObserver(([e])=>{if(e.isIntersecting&&move)vid.play().catch(()=>{});else vid.pause()});
+vo.observe(vid);
+set(move);
+}
+</script>
+</body>
+</html>

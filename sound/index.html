@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音を編む</title>
+<meta name="description" content="2つの音を、たて糸とよこ糸にして、1本の線で編む実験です。">
+<meta property="og:title" content="音を編む｜となり実験室">
+<meta property="og:description" content="2つの音を、たて糸とよこ糸にして、1本の線で編む実験です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://commons-tools.github.io/tonari-lab/sound/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://commons-tools.github.io/tonari-lab/sound/ogp.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafaf9;--ink:#1c1917;--sub:#57534e;--line:#d6d3d1;--navy:#3b4a5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.04em;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:28px 20px 40px;display:grid;gap:20px 56px}
+p{margin:0}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:4px 18px;cursor:pointer}
+button:hover{border-color:var(--navy)}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh;align-content:center}.fig{grid-column:2;grid-row:1/4}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{margin:0 0 10px;font-size:clamp(34px,5vw,46px);line-height:1.3;font-weight:500;letter-spacing:.14em}
+.from{font-size:14px;color:var(--sub);margin-bottom:14px}
+</style>
+<header>
+<p class="from"><a href="../" style="color:inherit">となり実験室</a>　試作</p>
+<h1>音を編む</h1>
+<p>2つの音を、たて糸とよこ糸にして、1本の線で描いています。きれいに響く音どうしは、線がきちんと閉じます。</p>
+</header>
+<style>
+.fig{align-self:center}
+canvas{display:block;width:100%;max-width:min(100%,78vh);aspect-ratio:1;margin:auto}
+</style>
+<div class="fig"><canvas id="cv" role="img" aria-label="2つの音の比を描いた線"></canvas></div>
+<style>
+.ctl{display:grid;gap:22px}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+.lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.lab span:last-child{color:var(--sub)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--navy);cursor:pointer}
+.play button{min-width:128px}
+#msg{font-size:14px;color:var(--sub);min-height:1.9em}
+</style>
+<section class="ctl" aria-label="操作">
+<div><div class="lab"><span id="l1">音の組み合わせ</span><span id="name"></span></div><div class="set" id="ratios" role="group" aria-labelledby="l1"></div></div>
+<div><div class="lab"><label for="det">音のずれ</label><span id="dv"></span></div><input type="range" id="det" min="0" max="30" step="1" value="4"></div>
+<div class="set play"><button id="snd" aria-pressed="false">音を出す</button><button id="run">止める</button></div>
+<p id="msg" aria-live="polite"></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
+const R=[[1,2,'オクターブ'],[2,3,'完全5度'],[3,4,'完全4度'],[4,5,'長3度'],[5,6,'短3度'],[8,9,'全音']];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let i=1,d=.04,phi=.9,run=!calm.matches,last=0,from=null,t0=0,a=2,b=3,W=0,ac,o1,o2,g,on=false;
+const LAYERS=44,TAU=Math.PI*2;
+$('ratios').innerHTML=R.map((r,k)=>`<button data-k="${k}">${r[0]}：${r[1]}</button>`).join('');
+
+function draw(){
+  c.clearRect(0,0,W,W);
+  const m=W/2,r=W*.46,step=.07*Math.sqrt(d/.3),n=d?LAYERS:1,seg=Math.max(260,Math.round(70*Math.max(a,b)));
+  c.strokeStyle='#3b4a5e';c.lineJoin='round';
+  for(let k=n-1;k>=0;k--){
+    const p=phi-k*step,f=1-k/n;
+    c.globalAlpha=k?.05+.3*f*f:1;
+    c.lineWidth=(k?.8:2)*W/700+.35;
+    c.beginPath();
+    for(let s=0;s<=seg;s++){const t=s/seg*TAU;c.lineTo(m+r*Math.sin(a*t+p),m-r*Math.sin(b*t))}
+    c.stroke();
+  }
+  c.globalAlpha=1;
+}
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(from){
+    const q=Math.min(1,(now-t0)/1400),e=q*q*(3-2*q);
+    a=from[0]+(R[i][0]-from[0])*e;b=from[1]+(R[i][1]-from[1])*e;
+    if(q===1)from=null;
+  }
+  if(run)phi+=TAU*d*dt;
+  draw();
+  if(run||from)requestAnimationFrame(loop);else last=0;
+}
+function kick(){if(!last){last=performance.now();requestAnimationFrame(loop)}}
+function tune(){
+  if(!ac)return;
+  const f=196/R[i][0],t=ac.currentTime;
+  o1.frequency.setTargetAtTime(f*R[i][0]+d,t,.25);
+  o2.frequency.setTargetAtTime(f*R[i][1],t,.25);
+}
+function text(){
+  document.querySelectorAll('#ratios button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
+  $('name').textContent=R[i][2];
+  $('dv').textContent=d?`${Math.round(1/d)}秒でひとまわり`:'ぴったり';
+  $('msg').textContent=d?'少しずれると、線がゆっくり回り、布のように編まれていきます。':'ずれがないと、1本の線のまま動きません。';
+  cv.setAttribute('aria-label',`音の比${R[i][0]}対${R[i][1]}、${R[i][2]}の線の形`);
+  $('run').textContent=run?'止める':'動かす';
+}
+function pick(k){
+  i=k;
+  if(calm.matches){a=R[i][0];b=R[i][1];from=null;draw()}
+  else{from=[a,b];t0=performance.now();kick()}
+  tune();text();
+}
+function sound(v){
+  if(v&&!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+    const mk=pan=>{const o=ac.createOscillator();o.type='sine';if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;o.connect(p).connect(g)}else o.connect(g);o.start();return o};
+    o1=mk(-.35);o2=mk(.35);
+    o1.frequency.value=196+d;o2.frequency.value=196*R[i][1]/R[i][0];
+  }
+  if(!ac)return;
+  on=v;if(v)ac.resume();
+  g.gain.cancelScheduledValues(ac.currentTime);
+  g.gain.setTargetAtTime(v?.09:0,ac.currentTime,v?.6:.2);
+  $('snd').setAttribute('aria-pressed',v);$('snd').textContent=v?'音を消す':'音を出す';
+}
+$('ratios').addEventListener('click',e=>{const k=e.target.dataset.k;if(k!==undefined)pick(+k)});
+$('det').addEventListener('input',e=>{d=e.target.value/100;tune();text();if(!run)draw()});
+$('snd').addEventListener('click',()=>sound(!on));
+$('run').addEventListener('click',()=>{run=!run;text();if(run)kick()});
+calm.addEventListener('change',()=>{if(calm.matches){run=false;text()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)sound(false)});
+const ro=new ResizeObserver(()=>{const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&w!==W){W=cv.width=cv.height=w;draw()}});
+const start=s=>{
+  if(s&&R[s.i]){i=s.i;d=s.d;$('det').value=Math.round(d*100);a=R[i][0];b=R[i][1]}
+  text();ro.observe(cv);if(run)kick();
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({i,d}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
